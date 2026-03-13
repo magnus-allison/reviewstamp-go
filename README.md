@@ -2,6 +2,8 @@
 
 Super fast Go image generator for turning reviews into images ready to post to social platforms.
 
+<img width="969" height="686" alt="Screenshot 2026-03-12 at 19 36 23" src="https://github.com/user-attachments/assets/1751c529-0db9-4662-b102-d3a7d425be5e" />
+
 It renders:
 
 - a full-bleed background image
@@ -44,6 +46,8 @@ Example:
 	"background": "652"
 }
 ```
+
+<img width="1500" height="1500" alt="review" src="https://github.com/user-attachments/assets/36807dfa-52ea-4789-8238-245c1aa5281f" />
 
 Supported fields:
 
