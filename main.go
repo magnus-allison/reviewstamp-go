@@ -27,9 +27,8 @@ import (
 )
 
 const (
-	defaultReviewPath = "review.json"
-	defaultFontName   = "regular"
-	maxStars          = 5
+	defaultFontName = "regular"
+	maxStars        = 5
 )
 
 type Review struct {
@@ -130,27 +129,6 @@ var (
 	parsedFonts   = map[string]*opentype.Font{}
 	parsedFontsMu sync.Mutex
 )
-
-func main() {
-	inputPath := defaultReviewPath
-	if len(os.Args) > 1 {
-		inputPath = os.Args[1]
-	}
-
-	review, err := loadReview(inputPath)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error loading review data: %v\n", err)
-		os.Exit(1)
-	}
-
-	outputPath, err := CreatePoster(review)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error generating poster: %v\n", err)
-		os.Exit(1)
-	}
-
-	fmt.Printf("Image saved as %s\n", outputPath)
-}
 
 func (review *Review) Normalize() {
 	review.Name = strings.TrimSpace(review.Name)

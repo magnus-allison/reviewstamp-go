@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generated Image Samples</title>
+    <style>
+      :root {
+        --ink: #0f172a;
+        --mist: #f8fafc;
+        --sunset: #ffb174;
+        --ocean: #4c7cf3;
+        --forest: #4bb08c;
+        --slate: #1f2937;
+        --card: rgba(255, 255, 255, 0.82);
+        --shadow: 0 22px 60px rgba(15, 23, 42, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 177, 116, 0.35), transparent 55%),
+          radial-gradient(circle at 80% 10%, rgba(76, 124, 243, 0.28), transparent 55%),
+          linear-gradient(160deg, #fef3e8 0%, #e7f0ff 45%, #f7fff7 100%);
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 56px 28px 80px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 24px;
+        margin-bottom: 36px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.08);
+        color: var(--slate);
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 3.8vw, 4rem);
+        letter-spacing: -0.02em;
+      }
+
+      .lede {
+        margin: 0;
+        max-width: 720px;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+      }
+
+      .grid {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 26px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        display: grid;
+        gap: 16px;
+        animation: floatIn 0.8s ease forwards;
+        opacity: 0;
+      }
+
+      .card:nth-child(2) {
+        animation-delay: 0.12s;
+      }
+
+      .card:nth-child(3) {
+        animation-delay: 0.24s;
+      }
+
+      .card img {
+        width: 100%;
+        border-radius: 18px;
+        display: block;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: #334155;
+        line-height: 1.6;
+        font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+      }
+
+      .note {
+        margin-top: 38px;
+        padding: 16px 18px;
+        border-left: 4px solid var(--ocean);
+        background: rgba(255, 255, 255, 0.7);
+        font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+      }
+
+      @keyframes floatIn {
+        from {
+          transform: translateY(18px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding: 42px 20px 60px;
+        }
+
+        .card {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <span class="badge">Generated Image Samples</span>
+        <h1>Examples of the social proof images this server generates.</h1>
+        <p class="lede">
+          Each poster is rendered on the server with a different background, typography pair, and
+          review copy. The samples below come straight from the generator and refresh when the
+          server boots.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <img src="/generated/review-aurora.png" alt="Aurora Analytics sample" loading="lazy" />
+          <h2>Aurora Analytics</h2>
+          <p>Warm gradients and bold numerals for a premium analytics feel.</p>
+        </article>
+        <article class="card">
+          <img src="/generated/review-riverstone.png" alt="Riverstone Coffee sample" loading="lazy" />
+          <h2>Riverstone Coffee</h2>
+          <p>Soft light and calm type for a hospitality-forward brand.</p>
+        </article>
+        <article class="card">
+          <img src="/generated/review-horizon.png" alt="Horizon Labs sample" loading="lazy" />
+          <h2>Horizon Labs</h2>
+          <p>High-contrast palette tuned for launch announcements.</p>
+        </article>
+      </section>
+
+      <div class="note">
+        The generator uses the backgrounds in the repo and renders the review cards in Go.
+      </div>
+    </main>
+  </body>
+</html>
