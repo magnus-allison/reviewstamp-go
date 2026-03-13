@@ -1,6 +1,6 @@
-# golang-social-proof
+# reviewstamp-go
 
-Small Go tool for generating square testimonial/review graphics from JSON input.
+Super fast Go image generator for turning reviews into images ready to post to social platforms.
 
 It renders:
 
@@ -36,12 +36,12 @@ Example:
 
 ```json
 {
-  "name": "Magnus Allison",
-  "stars": 4,
-  "reviewFont": "bold",
-  "authorFont": "italic",
-  "review": "The product is good, but it could be improved in terms of durability.",
-  "background": "652"
+	"name": "Mike Smith",
+	"stars": 4,
+	"reviewFont": "bold",
+	"authorFont": "italic",
+	"review": "The product is good, but it could be improved in terms of durability.",
+	"background": "652"
 }
 ```
 
