@@ -1,4 +1,4 @@
-package main
+package styles
 
 import (
 	"image"
@@ -14,7 +14,7 @@ type AccentPalette struct {
 	AccentSoft color.NRGBA
 }
 
-func extractAccentPalette(img image.Image) AccentPalette {
+func ExtractAccentPalette(img image.Image) AccentPalette {
 	r, g, b := sampleRepresentativeColor(img)
 	h, s, l := rgbToHsl(r, g, b)
 
@@ -52,10 +52,10 @@ func extractAccentPalette(img image.Image) AccentPalette {
 	}
 
 	return AccentPalette{
-		PillFill: color.NRGBA{accent.R, accent.G, accent.B, 236},
+		PillFill:   color.NRGBA{accent.R, accent.G, accent.B, 236},
 		PillStroke: stroke,
-		PillText: text,
-		Accent: accent,
+		PillText:   text,
+		Accent:     accent,
 		AccentSoft: soft,
 	}
 }
@@ -95,7 +95,7 @@ func sampleRepresentativeColor(img image.Image) (uint8, uint8, uint8) {
 				continue
 			}
 
-			weight := 0.35 + sat*1.65 + (1-math.Abs(light-0.52))
+			weight := 0.35 + sat*1.65 + (1 - math.Abs(light-0.52))
 			vividR += r * weight
 			vividG += g * weight
 			vividB += b * weight

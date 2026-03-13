@@ -66,6 +66,7 @@ func ensureGeneratedImages() error {
 				ReviewFont: "medium",
 				AuthorFont: "smallcaps",
 				Background: "151",
+				Style:      "style-one",
 			},
 		},
 		{
@@ -77,6 +78,7 @@ func ensureGeneratedImages() error {
 				ReviewFont: "regular",
 				AuthorFont: "italic",
 				Background: "271",
+				Style:      "style-two",
 			},
 		},
 		{
@@ -88,18 +90,13 @@ func ensureGeneratedImages() error {
 				ReviewFont: "bold",
 				AuthorFont: "mediumitalic",
 				Background: "501",
+				Style:      "style-three",
 			},
 		},
 	}
 
 	for _, sample := range samples {
 		outputPath := filepath.Join(generatedDir, sample.fileName)
-		if _, err := os.Stat(outputPath); err == nil {
-			continue
-		} else if err != nil && !os.IsNotExist(err) {
-			return fmt.Errorf("stat %s: %w", outputPath, err)
-		}
-
 		review := sample.review
 		review.Layout.OutputPath = outputPath
 		review.Normalize()
